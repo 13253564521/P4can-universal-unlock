@@ -8,13 +8,22 @@ param(
     [switch]$DryRun,
     [Parameter(Mandatory, ParameterSetName = 'CheckFlash')]
     [ValidateNotNullOrEmpty()]
-    [string]$CheckFlashPort
+    [string]$CheckFlashPort,
+    [Parameter(ParameterSetName = 'CheckFlash')]
+    [switch]$NanoListen
 )
 
 $ErrorActionPreference = 'Stop'
 $flashSizeMB = 32
 $python = (Get-Command python -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 if ($PSCmdlet.ParameterSetName -eq 'CheckFlash') {
+    if ($NanoListen) {
+        $config = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'firmware/nano-listen/sdkconfig.defaults') -Raw
+        if ($config -notmatch '(?m)^CONFIG_ESPTOOLPY_FLASHSIZE_(\d+)MB=y\r?$') {
+            throw 'Missing flash capacity for nano-listen.'
+        }
+        $flashSizeMB = [int]$Matches[1]
+    }
     # Query the P4 ROM before looking for a compiler or creating build files.
     $probe = & $python -m esptool --chip esp32p4 --port $CheckFlashPort --no-stub flash_id
     $probeResult = $LASTEXITCODE

@@ -85,7 +85,7 @@ Hardware links:
 
 ## Build
 
-The Waveshare ESP32-P4-NANO has **16 MB of NOR flash** and **32 MB of PSRAM**. The current build profiles require 32 MB of flash and are incompatible with this board. [Waveshare hardware specifications](https://docs.waveshare.com/ESP32-P4-NANO)
+The Waveshare ESP32-P4-NANO has **16 MB of NOR flash** and **32 MB of PSRAM**. The **16 MB NANO listen-only firmware** uses the board's USB-to-UART bridge and three hardware receive channels. See the [NANO build and diagnostics guide](firmware/nano-listen/README.md). The Arduino build profiles below require 32 MB of flash. [Waveshare hardware specifications](https://docs.waveshare.com/ESP32-P4-NANO)
 
 To check the connected board's flash capacity on Windows, run the following with Python and esptool installed. Substitute the USB-to-UART port shown in Device Manager. The check resets the board, reads the flash ID through the ROM, and exits before compilation. A nonzero exit indicates a capacity mismatch or an unsuccessful probe.
 

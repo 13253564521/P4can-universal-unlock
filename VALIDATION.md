@@ -1,4 +1,12 @@
-# ESP32-P4-NANO USB bench check
+# ESP32-P4-NANO 16 MB listen-only firmware
+
+Tested the `firmware/nano-listen` target on a USB-powered Waveshare ESP32-P4-NANO v3.1, using ESP-IDF 5.5.3 and the CH343 on COM3. The P4 bootloader, partition table and application were written and hash-verified. Following a hardware reset, the application reported 16,777,216 flash bytes, 33,554,432 PSRAM bytes and three listen-only controllers with no TX pin.
+
+The USB bench test ran two complete capture sessions, including baseline counters, periodic status, duplicate-start handling and final drained statistics. The active-mode request, an unknown command and an overlong command were rejected. All three controller diagnostics reported zero errors with USB as the only cable. To repeat on an idle USB-only board, run `python firmware/nano-listen/tests/usb_smoke.py COM3` with pyserial installed.
+
+A PC joined the board's WPA2 access point and obtained a DHCP address. Both the diagnostic page and the three-channel JSON endpoint returned HTTP 200. A POST to the stats endpoint returned HTTP 405. Physical CAN reception and transceiver wiring still require a separate CAN signal source.
+
+# Earlier ESP32-P4-NANO USB bench check
 
 The board was connected by USB only. On COM3, esptool 4.12.dev1 and 5.7.0 both reported an ESP32-P4 v3.1 and 16 MB of flash (JEDEC C8 4018). The check-only build command returned a capacity mismatch against the 32 MB build profile with both versions.
 

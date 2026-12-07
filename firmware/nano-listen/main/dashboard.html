@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P4-CAN · 监听诊断</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 Geist,system-ui,sans-serif;background:#101419;color:#e2e7eb}
+body{margin:auto;padding:2rem 1rem;max-width:64rem}h1{font-size:1.8rem;margin:0}header,p{margin-bottom:1.4rem}
+header small,dt,#status{color:#aab4bf}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+article{padding:1.2rem;border:1px solid #39434e;border-radius:.6rem;background:#192028}
+h2{margin:0 0 .8rem;color:#86dfbd;font-size:1.15rem}dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:.4rem}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}code{overflow-wrap:anywhere}
+</style>
+<header><h1>P4-CAN 监听诊断</h1><small>ESP32-P4-NANO · 500 kbit/s</small></header>
+<p id="status" role="status">正在读取控制器状态…</p><main id="buses"></main>
+<script>
+const states=['正常','警告','错误被动','总线关闭'];
+const statusLine=document.getElementById('status'), buses=document.getElementById('buses');
+function card(b) {
+  const box=document.createElement('article'), title=document.createElement('h2'), list=document.createElement('dl');
+  title.textContent='CAN '+b.bus+' · RX GPIO'+b.rxPin;
+  const f=b.latest;
+  const latest=f?('0x'+f.id.toString(16).toUpperCase()+' · '+((f.flags&2)?'RTR':(f.data||'空数据帧'))):'尚未收到';
+  for(const [label,value] of [['控制器状态',states[b.state]??'未知'],['接收帧',b.rx],['最近一帧',latest],
+      ['TEC / REC',b.tec+' / '+b.rec],['总线错误',b.busErrors],['接收丢失 / 溢出',b.rxMissed+' / '+b.rxOverrun]]) {
+    const dt=document.createElement('dt'), dd=document.createElement('dd');
+    dt.textContent=label; dd.textContent=value; list.append(dt,dd);
+  }
+  box.append(title,list); return box;
+}
+async function refresh(){
+  try {
+    const res=await fetch('/api/system/stats',{cache:'no-store',signal:AbortSignal.timeout(4000)});
+    if(!res.ok) throw Error();
+    const s=await res.json();
+    buses.replaceChildren(...s.buses.map(card));
+    statusLine.textContent=s.fwVersion+' · 只听 · 已运行 '+s.uptimeS+' 秒';
+  } catch {statusLine.textContent='连接中断，等待重新读取。';}
+  setTimeout(refresh,1000);
+}
+refresh();
+</script></html>

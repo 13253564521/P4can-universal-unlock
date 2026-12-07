@@ -1,0 +1,12 @@
+# The IDF 5.5.3 dependency resolver evaluates optional USB transport rules from
+# the registry even when the locked ESP-Hosted 2.x SDIO driver is selected.
+# This board's C6 is wired only over SDIO.
+config ESP_HOSTED_HOST_USB_CDC_ACM_MANIFEST
+    int
+    default 0
+config ESP_HOSTED_HOST_USB_CHERRYUSB_MANIFEST
+    int
+    default 0
+config ESP_HOSTED_HOST_USB_RNDIS_MANIFEST
+    int
+    default 0
