@@ -1,3 +1,17 @@
+# ESP32-P4-NANO USB bench check
+
+The board was connected by USB only. On COM3, esptool 4.12.dev1 and 5.7.0 both reported an ESP32-P4 v3.1 and 16 MB of flash (JEDEC C8 4018). The check-only build command returned a capacity mismatch against the 32 MB build profile with both versions.
+
+A separate ESP-IDF 5.5.3 diagnostic ran from internal RAM. The board returned to SPI flash boot after reset.
+
+| Bench check | Observed result |
+| --- | --- |
+| PSRAM | Detected 32 MB. The SDK startup memory test passed, followed by two write/read patterns across a 1 MiB allocation. |
+| TWAI controllers | All three were enabled simultaneously in listen-only mode with TX disconnected. All three reported error-active state and zero TX/RX error counts. |
+| Onboard SDIO link | Enumerated two I/O functions and read the common control register revision byte (`0x32`). |
+
+The USB bench check covers peripheral initialization. Physical CAN traffic, Wi-Fi/BLE operation, and the project firmware boot remain unverified.
+
 # P4-CAN Universal v3.34.9 — Validation
 
 Base: immutable v3.34.8, the last package delivered in this conversation. User reports both Auto Blinker cancellation inputs fail after a known-working v3.33 installation. Read-only comparison finds the shared request handlers unchanged; actual composer/snapshot/pure-freshness reproduction confirms nested nonrecursive TX mutex acquisition returns epoch0 and omits ULC bit36 despite valid NOA/freshness. The helper was added in v3.33.9. The installed version was queried separately and is not inferred as observed device state.

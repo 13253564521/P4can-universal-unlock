@@ -1,11 +1,38 @@
-[CmdletBinding()]
+[CmdletBinding(DefaultParameterSetName = 'Build')]
 param(
+    [Parameter(Position = 0, ParameterSetName = 'Build')]
     [string]$ArduinoCli = 'arduino-cli',
+    [Parameter(Position = 1, ParameterSetName = 'Build')]
     [string]$OutputRoot = '',
-    [switch]$DryRun
+    [Parameter(ParameterSetName = 'Build')]
+    [switch]$DryRun,
+    [Parameter(Mandatory, ParameterSetName = 'CheckFlash')]
+    [ValidateNotNullOrEmpty()]
+    [string]$CheckFlashPort
 )
 
 $ErrorActionPreference = 'Stop'
+$flashSizeMB = 32
+$python = (Get-Command python -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+if ($PSCmdlet.ParameterSetName -eq 'CheckFlash') {
+    # Query the P4 ROM before looking for a compiler or creating build files.
+    $probe = & $python -m esptool --chip esp32p4 --port $CheckFlashPort --no-stub flash_id
+    $probeResult = $LASTEXITCODE
+    $probe | Write-Output
+    if ($probeResult -ne 0) {
+        throw "Could not read the ESP32-P4 flash ID on $CheckFlashPort (esptool exit $probeResult)."
+    }
+    $sizes = [regex]::Matches(($probe -join "`n"), '(?im)^Detected flash size:[ \t]*(\d+)[ \t]*MB[ \t]*$')
+    if ($sizes.Count -ne 1) {
+        throw "Could not determine a single flash capacity on $CheckFlashPort."
+    }
+    $actualMB = [int]$sizes[0].Groups[1].Value
+    if ($actualMB -lt $flashSizeMB) {
+        throw "Incompatible flash capacity on ${CheckFlashPort}: detected $actualMB MB, build requires $flashSizeMB MB."
+    }
+    Write-Output "Flash capacity check passed ($actualMB MB detected, $flashSizeMB MB required)."
+    exit 0
+}
 $sketch = $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
     $OutputRoot = Join-Path $sketch 'build_variants'
@@ -15,7 +42,6 @@ if ($sketchFiles.Count -ne 1) {
     throw 'Expected exactly one .ino file in the project folder.'
 }
 $cli = (Get-Command $ArduinoCli -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-$python = (Get-Command python -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 if (!(Test-Path -LiteralPath (Join-Path $sketch 'zh-CN/dashboard_source.zh-CN.html') -PathType Leaf)) {
     throw 'Missing zh-CN/dashboard_source.zh-CN.html'
 }
@@ -24,7 +50,7 @@ $finalBuild = Join-Path $sketch 'Final-Build'
 $sketchName = $sketchFiles[0].Name
 $firmwareName = $sketchFiles[0].BaseName
 $revisions = @{ postv3 = 'REV3.X'; prev3 = 'REV1.X' }
-$options = 'FlashSize=32M,PartitionScheme=app3M_fat9M_16MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio'
+$options = "FlashSize=${flashSizeMB}M,PartitionScheme=app3M_fat9M_16MB,PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc,FlashMode=qio"
 $failed = @()
 
 # Keep all compiler work directories and exported binaries isolated.
