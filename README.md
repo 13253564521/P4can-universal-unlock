@@ -48,6 +48,8 @@ Multiple operating modes supporting five vehicle profiles for Model 3/Y/YL.
 
 ## Wiring
 
+For the **16 MB ESP32-P4-NANO listen-only firmware**, follow the [illustrated three-channel wiring guide (中文)](firmware/nano-listen/WIRING.zh-CN.md). This build uses only RX on GPIO21, GPIO23 and GPIO27. The TX/RX tables below describe the original firmware.
+
 | Physical bus | Controller | TX | RX |
 | --- | --- | --- | --- |
 | CAN 1 BODY | CAN 1 | GPIO20 | GPIO21 |

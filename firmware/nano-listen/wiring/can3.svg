@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 658" width="1040" height="658" role="img" aria-labelledby="title desc">
+  <title id="title">CAN 3 只听接线 · ESP32-P4-NANO</title>
+  <desc id="desc">从左侧 P1 靠 USB-C 的一端向下数，3.3V 接外列第 1 根，GND 接外列第 5 根，RX 接内列第 11 根 GPIO27。TX 留空。</desc>
+<g font-family="system-ui,'Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="1040" height="658" rx="0" fill="#f5f5ee"/>
+  <rect x="0" y="0" width="1040" height="90" rx="0" fill="#164340"/>
+  <text x="32" y="46" font-size="36" fill="#fff" font-weight="700" text-anchor="start">第三路 CAN 怎么接</text>
+  <text x="33" y="74" font-size="17" fill="#dfefe8" font-weight="450" text-anchor="start">ESP32-P4-NANO · 16 MB 只听固件     /     3.3 V SN65HVD230 模块</text>
+  <rect x="20" y="105" width="1000" height="420" rx="13" fill="#fff"/>
+  <text x="38" y="140" font-size="21" fill="#173933" font-weight="700" text-anchor="start">先断电。在模块上找下面三个字，把线接到同色圆圈。</text>
+  <text x="38" y="174" font-size="16" fill="#183735" font-weight="450" text-anchor="start">模块这一端按丝印找针脚</text>
+  <text x="664" y="139" font-size="20" fill="#173933" font-weight="700" text-anchor="start">USB-C 朝上，大网口在左下</text>
+  <rect x="673" y="157" width="319" height="345" rx="15" fill="#263831"/>
+  <rect x="810" y="149" width="45" height="24" rx="3" fill="#bac7c3"/>
+  <text x="833" y="190" font-size="13" fill="#f1f5ef" font-weight="700" text-anchor="middle">USB-C</text>
+  <rect x="681" y="184" width="43" height="273" rx="4" fill="#19241e"/>
+  <rect x="947" y="184" width="29" height="273" rx="4" fill="#19241e"/>
+  <rect x="686.5" y="190.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="190.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="190.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="190.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="211.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="211.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="211.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="211.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="232.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="232.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="232.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="232.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="253.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="253.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="253.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="253.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="274.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="274.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="274.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="274.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="295.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="295.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="295.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="295.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="316.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="316.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="316.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="316.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="337.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="337.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="337.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="337.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="358.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="358.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="358.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="358.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="379.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="379.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="379.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="379.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="400.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="400.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="400.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="400.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="421.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="421.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="421.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="421.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="686.5" y="442.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="711.5" y="442.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="951.5" y="442.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="965.5" y="442.5" width="7" height="7" rx="1" fill="#e2be80"/>
+  <rect x="745" y="411" width="83" height="92" rx="4" fill="#acbdb7"/>
+  <rect x="751" y="477" width="71" height="22" rx="2" fill="#273c35"/>
+  <text x="786" y="446" font-size="17" fill="#263c35" font-weight="700" text-anchor="middle">大网口</text>
+  <rect x="835" y="430" width="36" height="72" rx="3" fill="#bdc8c3"/>
+  <rect x="841" y="476" width="24" height="22" rx="2" fill="#35473f"/>
+  <text x="829" y="251" font-size="18" fill="#f2f5eb" font-weight="700" text-anchor="middle">ESP32-P4-NANO</text>
+  <text x="831" y="284" font-size="16" fill="#e6eee8" font-weight="450" text-anchor="middle">左侧双排针 P1</text>
+  <text x="833" y="316" font-size="15" fill="#e6eee8" font-weight="450" text-anchor="middle">从上往下数</text>
+  <rect x="38" y="184" width="188" height="39" rx="7" fill="#feebe5"/>
+  <text x="52" y="210" font-size="24" fill="#b73a29" font-weight="700" text-anchor="start">3.3V</text>
+  <text x="141" y="209" font-size="17" fill="#b73a29" font-weight="450" text-anchor="start">电源</text>
+  <polyline points="226,203 552,203 641,194 690,194" fill="none" stroke="#b73a29" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="254" y="187" width="272" height="32" rx="5" fill="#fff"/>
+  <text x="390" y="209" font-size="20" fill="#b73a29" font-weight="700" text-anchor="middle">红线 · 外列第 1 根</text>
+  <circle cx="690" cy="194" r="7.7" fill="#fff" stroke="#b73a29" stroke-width="3"/>
+  <circle cx="690" cy="194" r="2.8" fill="#b73a29" stroke="none" stroke-width="0"/>
+  <rect x="38" y="269" width="188" height="39" rx="7" fill="#ebeff0"/>
+  <text x="52" y="295" font-size="24" fill="#2d3d47" font-weight="700" text-anchor="start">GND</text>
+  <text x="141" y="294" font-size="17" fill="#2d3d47" font-weight="450" text-anchor="start">地线</text>
+  <polyline points="226,288 552,288 641,278 690,278" fill="none" stroke="#2d3d47" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="254" y="272" width="272" height="32" rx="5" fill="#fff"/>
+  <text x="390" y="294" font-size="20" fill="#2d3d47" font-weight="700" text-anchor="middle">黑线 · 外列第 5 根</text>
+  <circle cx="690" cy="278" r="7.7" fill="#fff" stroke="#2d3d47" stroke-width="3"/>
+  <circle cx="690" cy="278" r="2.8" fill="#2d3d47" stroke="none" stroke-width="0"/>
+  <rect x="38" y="353" width="188" height="39" rx="7" fill="#e4f5e9"/>
+  <text x="52" y="379" font-size="24" fill="#00714e" font-weight="700" text-anchor="start">RX</text>
+  <text x="141" y="378" font-size="17" fill="#00714e" font-weight="450" text-anchor="start">接收</text>
+  <polyline points="226,372 553,372 645,393.5 715,393.5 715,404" fill="none" stroke="#00714e" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="254" y="356" width="272" height="32" rx="5" fill="#fff"/>
+  <text x="390" y="378" font-size="20" fill="#00714e" font-weight="700" text-anchor="middle">绿线 · 内列第 11 根</text>
+  <circle cx="715" cy="404" r="7.7" fill="#fff" stroke="#00714e" stroke-width="3"/>
+  <circle cx="715" cy="404" r="2.8" fill="#00714e" stroke="none" stroke-width="0"/>
+  <text x="38" y="420" font-size="23" fill="#00714e" font-weight="700" text-anchor="start">RX → GPIO27（P1 第 22 脚）</text>
+  <text x="38" y="452" font-size="17" fill="#183735" font-weight="450" text-anchor="start">第 11 排的两根针中，绿线插靠板中央的一根。</text>
+  <text x="38" y="486" font-size="16" fill="#183735" font-weight="450" text-anchor="start">三块共用 3.3V 和 GND，每一路单独接一根 RX。</text>
+  <rect x="20" y="538" width="1000" height="101" rx="12" fill="#e6efe7"/>
+  <text x="38" y="570" font-size="22" fill="#193d35" font-weight="700" text-anchor="start">模块 TX 留空。模块蓝色端子接台架同名端子。</text>
+  <text x="38" y="610" font-size="20" fill="#183735" font-weight="450" text-anchor="start">CANH → 第 3 路 CANH　｜　CANL → 第 3 路 CANL　｜　GND → 台架 CAN_GND</text>
+  </g>
+</svg>
