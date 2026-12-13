@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shlex
 import struct
+import sys
 
 UPSTREAM_SHA = '2ea3ddf64d7fc97bbae7f5f826994e95c01c7c63ea4ee881bcf39fbbb6d50734'
 UPSTREAM_COMMIT = 'b774170ff46c393eeb5e495ea37936038d3f4f4f'
@@ -168,9 +169,14 @@ def elf_symbols(data):
 def dependency_paths(build, filename):
     dependency_file = build / ('sketch/' + filename)
     text = dependency_file.read_text().replace('\\\n', ' ')
-    if ':' not in text:
+    # Windows .d files contain a drive colon and native directory separators.
+    parts = re.split(r':(?=\s|$)', text, maxsplit=1)
+    if len(parts) != 2:
         raise ValueError('Malformed TWAI compiler dependency file')
-    return [Path(name).resolve() for name in shlex.split(text.split(':', 1)[1])]
+    names = parts[1]
+    if sys.platform == 'win32':
+        names = re.sub(r'\\(?! )', '/', names)
+    return [Path(name).resolve() for name in shlex.split(names)]
 
 
 def verify_dependencies(build, sdk, manifest, filename='p4_twai_hal_v1.c.d'):

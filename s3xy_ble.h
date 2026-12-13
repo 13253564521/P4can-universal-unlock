@@ -2,6 +2,11 @@
 #include "can_error_diag_macros.h"
 #include "p4_ble_security.h"
 #include "p4_ble_crypto.h"
+#ifdef P4CAN_NANO_16MB
+#include <BLEServer.h>
+#include <host/ble_gatt.h>
+#include "nano_diag_ble.h"
+#endif
 #include "text_format_arduino.h"
 
 // S3XY BUTTON BLE / REGISTRY / AUTO-RECONNECT
@@ -1628,6 +1633,9 @@ static bool s3xyMapperInit() {
   scan->setActiveScan(true);
   scan->setInterval(100);
   scan->setWindow(80);
+#ifdef P4CAN_NANO_16MB
+  if (!NanoDiag::bleBegin()) s3xyLogPush(S3XY_LOG_ERROR, "BLE diagnostics unavailable");
+#endif
 
   // s3xyBleInitialized is set by the caller immediately after this returns.
   // Temporarily make the bond query legal so boot diagnostics reflect the real store.
@@ -1729,6 +1737,9 @@ static void s3xyRuntimeShutdown() {
 
   if (initialized) {
     BLEScan *scan = BLEDevice::getScan();
+#ifdef P4CAN_NANO_16MB
+    NanoDiag::bleEnd();
+#endif
     if (scan) scan->stop();
   }
 
@@ -1986,6 +1997,9 @@ static int s3xyProbeTargetIdentity() {
     vTaskDelay(pdMS_TO_TICKS(S3XY_DISCONNECT_SETTLE_MS));
   }
 
+#ifdef P4CAN_NANO_16MB
+  NanoDiag::blePause(s3xyConnectedCount());
+#endif
   // The P4 adapter owns the security exchange after the link is established.
   BLESecurity::resetSecurity();
   BLESecurity::setForceAuthentication(false);
@@ -2198,6 +2212,9 @@ static bool s3xyConnectSlot(uint8_t slot, bool useDiscoveredAddress) {
     vTaskDelay(pdMS_TO_TICKS(S3XY_DISCONNECT_SETTLE_MS));
   }
 
+#ifdef P4CAN_NANO_16MB
+  NanoDiag::blePause(s3xyConnectedCount());
+#endif
   // Keep automatic security disabled; verify encryption through the bounded
   // P4 adapter after link establishment and before any GATT access.
   BLESecurity::resetSecurity();
@@ -3272,6 +3289,9 @@ static void s3xyMapperTask(void *arg) {
     static uint32_t lastRssiMs = 0;
     if (s3xyBleInitialized && millis() - lastRssiMs >= 2000) {
       lastRssiMs = millis();
+#ifdef P4CAN_NANO_16MB
+      if (masterEnabled) NanoDiag::blePoll(s3xyConnectedCount());
+#endif
       for (uint8_t i = 0; i < S3XY_MAX_DEVICES; i++) {
         BLEClient *client;
         bool used, connected;

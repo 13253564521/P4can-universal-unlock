@@ -63,6 +63,14 @@ static void p4BleSecurityConfigure() {
 
 static int p4BleSecurityObserve(ble_gap_event *event, void *arg) {
   (void)arg;
+#ifdef P4CAN_NANO_16MB
+  // An incoming diagnostic connection cannot complete an outgoing button attempt.
+  if (event->type == BLE_GAP_EVENT_CONNECT && !event->connect.status) {
+    ble_gap_conn_desc link;
+    if (ble_gap_conn_find(event->connect.conn_handle, &link) == 0 &&
+        link.role != BLE_GAP_ROLE_MASTER) return 0;
+  }
+#endif
   portENTER_CRITICAL(&p4BleSecurityMux);
   if (p4BleSecurityActive) {
     if (event->type == BLE_GAP_EVENT_CONNECT && event->connect.status == 0 &&

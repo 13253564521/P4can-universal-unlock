@@ -9,10 +9,14 @@ struct P4CanGpioMap {
 };
 static constexpr unsigned P4_CAN_GPIO_COUNT = 55;
 // These are actual concurrent users, not a whitelist of CAN-capable pins.
-// Hardware CDC/JTAG is required by this package's sketch/build contract.
+// Reserve the native USB pair and, on NANO, the UART0 bridge.
 static constexpr uint8_t P4_CAN_GPIO_IN_USE[] = {
   HOSTED_C6_BOOT, HOSTED_D0, HOSTED_D1, HOSTED_D2, HOSTED_D3,
-  HOSTED_CLK, HOSTED_CMD, 24, 25, HOSTED_RESET
+  HOSTED_CLK, HOSTED_CMD, 24, 25,
+#ifdef P4CAN_NANO_16MB
+  37, 38,
+#endif
+  HOSTED_RESET
 };
 #if defined(SOC_GPIO_PIN_COUNT) && defined(SOC_GPIO_VALID_OUTPUT_GPIO_MASK)
 static_assert(SOC_GPIO_PIN_COUNT == P4_CAN_GPIO_COUNT &&

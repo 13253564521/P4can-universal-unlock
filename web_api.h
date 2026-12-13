@@ -2178,10 +2178,56 @@ static void httpCanBTxTraceCsv() {
 
 
 
+#ifdef P4CAN_NANO_16MB
+static void httpNanoDiagnostics() {
+  NanoDiag::Report r;
+  NanoDiag::copyReport(r);
+  char buf[513];
+  String json;
+  bool ok = json.reserve((3 + r.count) * 512 + 100);
+  auto append = [&](unsigned i) {
+    if (ok && NanoDiag::page(r, i, buf, sizeof(buf))) json += buf;
+    else ok = false;
+  };
+  json = "{\"info\":";
+  append(0);
+  json += ",\"boots\":";
+  append(1);
+  json += ",\"faults\":[";
+  for (unsigned i = 0; i < r.count; ++i) {
+    if (i) json += ',';
+    append(2 + i);
+  }
+  json += "],\"previousFirstFault\":";
+  append(NanoDiag::PAGE_COUNT - 1);
+  json += '}';
+  server.sendHeader("Cache-Control", "no-store");
+  if (!ok) {
+    server.send(503, "application/json", "{\"error\":\"diagnostic export unavailable\"}");
+    return;
+  }
+  server.sendHeader("Content-Disposition", "attachment; filename=\"P4-reboot-diagnostics.json\"");
+  server.send(200, "application/json", json);
+}
+#endif
+
 // ─── Wi-Fi access-point configuration ────────────────────────
 static String wifiApActiveSsid;
 static String wifiApActivePassword;
 
+#ifdef P4CAN_NANO_16MB
+// Keep legacy AP keys intact on upgrade. New credentials remain user-editable.
+#ifndef P4CAN_NANO_AP_PASSWORD
+#define P4CAN_NANO_AP_PASSWORD "12345678"
+#endif
+static constexpr char wifiApDefaultPassword[] = P4CAN_NANO_AP_PASSWORD;
+static constexpr char wifiApSsidKey[] = "n16ssid";
+static constexpr char wifiApPassKey[] = "n16pass";
+static void wifiApBuildDefaultSsid(String &ssid) { ssid = "P4-3CAN-TESLA"; }
+#else
+static constexpr char wifiApDefaultPassword[] = "12345678";
+static constexpr char wifiApSsidKey[] = "ssid";
+static constexpr char wifiApPassKey[] = "pass";
 static void wifiApBuildDefaultSsid(String &ssid) {
   uint8_t mac[6] = {0};
   WiFi.softAPmacAddress(mac);
@@ -2189,6 +2235,7 @@ static void wifiApBuildDefaultSsid(String &ssid) {
   snprintf(buf, sizeof(buf), "P4-CAN-%02X%02X", mac[4], mac[5]);
   ssid = buf;
 }
+#endif
 
 static bool wifiApTextHasControl(const String &v) {
   for (size_t i = 0; i < v.length(); i++) {
@@ -2216,11 +2263,11 @@ static bool wifiApConfigValid(const String &ssid, const String &password, String
 
 static void wifiApLoadConfig(String &ssid, String &password) {
   wifiApBuildDefaultSsid(ssid);
-  password = "12345678";
+  password = wifiApDefaultPassword;
   Preferences p;
   if (p.begin("wifiap", true)) {
-    const String storedSsid = p.getString("ssid", "");
-    const String storedPass = p.getString("pass", "");
+    const String storedSsid = p.getString(wifiApSsidKey, "");
+    const String storedPass = p.getString(wifiApPassKey, "");
     p.end();
     String ignored;
     if (wifiApConfigValid(storedSsid, storedPass, &ignored)) {
@@ -2233,8 +2280,8 @@ static void wifiApLoadConfig(String &ssid, String &password) {
 static bool wifiApPersistConfig(const String &ssid, const String &password) {
   Preferences p;
   if (!p.begin("wifiap", false)) return false;
-  const size_t a = P4_CAN_DIAG_NVS_WRITE(5, p.putString("ssid", ssid));
-  const size_t b = P4_CAN_DIAG_NVS_WRITE(5, p.putString("pass", password));
+  const size_t a = P4_CAN_DIAG_NVS_WRITE(5, p.putString(wifiApSsidKey, ssid));
+  const size_t b = P4_CAN_DIAG_NVS_WRITE(5, p.putString(wifiApPassKey, password));
   p.end();
   return a > 0 && b > 0;
 }
@@ -2260,7 +2307,7 @@ static bool wifiApActivate(const String &requestedSsid, const String &requestedP
 
   String fallbackSsid;
   wifiApBuildDefaultSsid(fallbackSsid);
-  const String fallbackPassword = "12345678";
+  const String fallbackPassword = wifiApDefaultPassword;
   P4CAN_SERIAL_PRINTLN("WiFi: custom AP failed; restoring fail-safe default AP");
   if (!wifiApStartOnce(fallbackSsid, fallbackPassword)) return false;
   // A transient connection failure must not overwrite saved credentials.
@@ -2300,7 +2347,7 @@ static String wifiApStatusJson() {
   JsonWriterArduino jw(j);
   jw.boolean("ok", true);
   jw.string("ssid", wifiApJsonEscape(ssid));
-  jw.boolean("passwordIsDefault", password == "12345678");
+  jw.boolean("passwordIsDefault", password == wifiApDefaultPassword);
   jw.string("ip", WiFi.softAPIP().toString());
   jw.string("networkState", p4NetworkPhaseName());
   jw.boolean("hostedWifiStarted", p4NetworkWifiStarted);
@@ -6585,6 +6632,9 @@ static void webTask(void *arg) {
   server.on("/api/system/can-gpio", HTTP_POST, httpCanGpioSet);
   server.on("/api/wifi/status", HTTP_GET, httpWifiStatus);
   server.on("/api/wifi/apply", HTTP_POST, httpWifiApply);
+#ifdef P4CAN_NANO_16MB
+  server.on("/api/system/reboot-diagnostics.json", HTTP_GET, httpNanoDiagnostics);
+#endif
   server.on("/api/ota/status", HTTP_GET, httpOtaStatus);
   server.on("/update", HTTP_POST, httpOtaFinish, httpOtaUpload);
 

@@ -41,6 +41,9 @@
 #include "p4_twai_diag.h"
 #include "p4_twai_error_decode_pure.h"
 #include "can_error_hooks.h"
+#ifdef P4CAN_NANO_16MB
+#include "nano_diagnostics.h"
+#endif
 #include "vehicle_profile.h"
 #include "r79_timing_capture.h"
 #define P4_R79_TIMING_GATE_REJECTED(bus, frame, wait, result) p4R79TimingGateRejected(bus, frame, wait, result)
@@ -189,6 +192,9 @@ void setup() {
     }
   }
 
+#ifdef P4CAN_NANO_16MB
+  NanoDiag::begin(diagnosticBootId, esp_reset_reason(), !vehicleProfileNvsError);
+#endif
   (void)p4CanGpioLoadAtBoot();
 
   canTxBarrierMutex = xSemaphoreCreateMutex();

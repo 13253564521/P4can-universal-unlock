@@ -7,20 +7,28 @@
 int main() {
   const P4CanGpioMap defaults = p4CanGpioDefaultsPure();
   assert(defaults.tx[0] == 20 && defaults.rx[0] == 21);
-  assert(defaults.tx[1] == 50 && defaults.rx[1] == 49);
+  assert(defaults.tx[1] == 22 && defaults.rx[1] == 23);
   assert(defaults.tx[2] == 26 && defaults.rx[2] == 27);
   assert(p4CanGpioMapValidPure(defaults));
+  const auto uartReserved = [](unsigned pin) {
+#ifdef P4CAN_NANO_16MB
+    return pin == 37 || pin == 38;
+#else
+    (void)pin;
+    return false;
+#endif
+  };
   for (unsigned pin = 0; pin < 256; ++pin) {
     const bool inUse = pin == 6 || (pin >= 14 && pin <= 19) || pin == 24 || pin == 25 || pin == 54;
-    bool expected = pin <= 54 && !inUse;
+    bool expected = pin <= 54 && !inUse && !uartReserved(pin);
     assert(p4CanGpioPinAllowedPure(pin) == expected);
   }
   // Exercise every available GPIO as an actual complete checked mapping.
   for (unsigned selected = 0; selected <= 54; ++selected) {
     const bool inUse = selected == 6 || (selected >= 14 && selected <= 19) || selected == 24 || selected == 25 || selected == 54;
-    if (inUse) continue;
+    if (inUse || uartReserved(selected)) continue;
     P4CanGpioMap expanded{};uint8_t values[6] = {};values[0] = uint8_t(selected);unsigned used=1;
-    for (unsigned n=0; used<6; ++n) if (n!=selected && n!=6 && !(n>=14&&n<=19) && n!=24 && n!=25 && n!=54) values[used++]=uint8_t(n);
+    for (unsigned n=0; used<6; ++n) if (n!=selected && n!=6 && !(n>=14&&n<=19) && n!=24 && n!=25 && n!=54 && !uartReserved(n)) values[used++]=uint8_t(n);
     for(unsigned bus=0;bus<3;++bus){expanded.tx[bus]=values[bus*2];expanded.rx[bus]=values[bus*2+1];}
     uint8_t bytes[16]{};P4CanGpioMap restored{};
     assert(p4CanGpioMapValidPure(expanded));

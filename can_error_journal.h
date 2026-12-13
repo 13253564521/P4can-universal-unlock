@@ -3,6 +3,9 @@
 #include <driver/twai.h>
 #include <esp_timer.h>
 #include "can_error_journal_pure.h"
+#ifdef P4CAN_NANO_16MB
+#include "nano_faults.h"
+#endif
 
 namespace CanDiagRuntime {
 static portMUX_TYPE mux = portMUX_INITIALIZER_UNLOCKED;
@@ -33,6 +36,9 @@ static inline void canDiagObserveStatus(uint8_t bus, const CanDiag::Status& stat
   using namespace CanDiagRuntime;
   portENTER_CRITICAL(&mux);
   journal.observeStatus(bus, status, alerts, now(), errorAlerts(alerts), (alerts & TWAI_ALERT_BUS_OFF) != 0);
+#ifdef P4CAN_NANO_16MB
+  NanoDiag::capture(journal, bus);
+#endif
   portEXIT_CRITICAL(&mux);
 }
 static inline void canDiagObserveAlerts(uint8_t bus, uint32_t alerts) {
@@ -40,6 +46,9 @@ static inline void canDiagObserveAlerts(uint8_t bus, uint32_t alerts) {
   using namespace CanDiagRuntime;
   portENTER_CRITICAL(&mux);
   journal.observeAlerts(bus, alerts, now(), errorAlerts(alerts), (alerts & TWAI_ALERT_BUS_OFF) != 0);
+#ifdef P4CAN_NANO_16MB
+  NanoDiag::capture(journal, bus);
+#endif
   portEXIT_CRITICAL(&mux);
 }
 static inline void canDiagObserveTx(uint8_t bus, uint32_t id, uint8_t dlc,
